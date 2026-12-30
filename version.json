@@ -1,7 +1,7 @@
 {
-    "desktop": "RogueQt-v1.0.24-fp01.exe",
+    "desktop": "RogueQt-v1.0.25-fp01.exe",
     "web": "index.html",
-    "version": "v1.0.24-fp01",
+    "version": "v1.0.25-fp01",
     "updated": "2026-12-30",
-    "notes": "FP-01 融合试验副本（独立新仓库发布，不回写正式版 RogueQt / ARCHITECTURE.md）：FUSE-01/01A 11 位常规首领含奶蛙·大脚 6 技能、FUSE-02 经验曲线 100×1.31^(等级-1)、FUSE-03 Su 经验球动效、FUSE-04 吸血三重上限 20%/5%/20% 且废止 1 秒≤2% 回血上限、FUSE-06 Su 时间成长速率与 CHG-11 前三分钟 15% 降幅联合采样无 180s 断崖、FUSE-07/11A/Q-F1 运行中不写单局快照且 9 项键位白名单、FUSE-08/DELIV-01 web adapter 默认 web（未注入 Steamworks 不得表述支持 Steam）、FUSE-09 月华脉冲替换满月回声、FR-36 Tab 五分节属性抽屉；D-01/D-02/I-56~I-61/MOB-01~04 同步；QTest 55 项（57 PASS）0 failed、网页 40/40 + 14/14 + 10/10 PASS；E-06/E-09 真机门禁与 ISS-01 架构签核仍待人工闭环，config.h 的 bossTotal=10/attackPatterns=8 旧常量已登记缺陷"
+    "notes": "FP-01 ?????????????????? RogueQt / ARCHITECTURE.md??FUSE-01~11A/FR-36/D-01/D-02/I-56~I-61/MOB-01~04 ???V1.1.10 FUSE-12~16/VIS-02??? +20%?8 ????8s ???????????????????????????????CORE-SEL-01~05 ? FE-SEL ?? FP-DEF-01/07/08/09/11?QTest 58/58??? 40/40+14/14+10/10 PASS?FP-DEF-10???????????E-06/E-09 ??? ISS-01 ??????? Open?platform.js ?? web adapter?steamSupported:false???? Steamworks ?????? Steam"
 }

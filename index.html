@@ -216,7 +216,7 @@ input,select{width:100%;background:#ffffff;border:1px solid #c9bceb;border-radiu
     <div id="menuOverlay" class="overlay">
       <div class="box menu-card">
         <div class="menu-hero">
-          <h2>✦ 星辉旅团 ✦ <span id="gameVersion" class="menu-badge">v1.0.24-fp01</span></h2>
+          <h2>✦ 星辉旅团 ✦ <span id="gameVersion" class="menu-badge">v1.0.25-fp01</span></h2>
           <div>
             <span class="menu-tag">实时走位自动打</span>
             <span class="menu-tag">四角色双流派</span>
@@ -280,9 +280,9 @@ input,select{width:100%;background:#ffffff;border:1px solid #c9bceb;border-radiu
 </div>
 <script>
 'use strict';
-const VERSION='v1.0.24-fp01';
+const VERSION='v1.0.25-fp01';
 // CE-T1 / SOL-01 / ARC-01：SRS 基线指纹（与桌面端 CFG::srsBaselineFingerprint 保持一致）
-const SRS_BASELINE_FINGERPRINT='SRS-v1.0.17-SOL-01-3600x2400-6skills';
+const SRS_BASELINE_FINGERPRINT='SRS-v1.1.10-FUSE12-4320x2880-11bosses-66skills';
 /* 用户提供的参考图透明化素材：与参考图一模一样 */
 const SPRITE_FILES=['bee','boar','child','crab','darkdragon','frog','ghost','imp','jellyfish',
   'lavagolem','lotusvine','mushroom','ranged','skeletonking','slime','snowmage','splitter','stormcloud'];
@@ -299,7 +299,7 @@ const CFG={
     invuln:0.5,dodgeDistance:110,dodgeCooldown:3,dodgeInvuln:0.3,levelHeal:8,radius:16,meleeArcDeg:130,barrageSpreadDeg:14,
     minAttackInterval:0.08,xpChild:4,xpRanged:8,xpCharger:12,xpSplitter:16,xpEliteMul:2.5,sunRange:210,sunPulseRadius:190,
     critCap:1,cdrCap:0.75,speedCap:420,rangeCap:900},
-  arena:{openW:3600,openH:2400,narrowW:3000,narrowH:2000,specialW:3400,specialH:2300,tile:40,wall:40,
+  arena:{openW:4320,openH:2880,narrowW:3600,narrowH:2400,specialW:4080,specialH:2760,tile:40,wall:40,
     obstaclesOpen:44,obstaclesNarrow:68,obstaclesSpecial:40,roomsPerFloor:3,minEventsPerFloor:1,
     lavaPoolCount:18,lavaMinR:85,lavaMaxR:150,lavaDpsRatio:0.02,
     iceZoneCount:16,iceMinR:110,iceMaxR:180,iceSlowFactor:0.30,
@@ -350,7 +350,7 @@ const CFG={
     zoneRadius:128,zoneMinPlayerDist:220,zoneMaxPlayerDist:620,captureSeconds:60,captureTimeout:120,
     mushroomCount:6,mushroomSeconds:60,mushroomMinGap:165,mushroomMinPlayerDist:150,
     mushroomMaxPlayerDist:560,mushroomPickupRadius:30,noDamageSeconds:30,
-    swarmLead:60,swarmBase:14,swarmPerMinute:4,swarmInterval:1.8},
+    swarmLead:60,bossSwarmWarningLead:8,swarmBase:14,swarmPerMinute:4,swarmInterval:1.8},
   boss:{hpScale:0.08,baseHp:45000,baseShield:18000,baseSpeed:72,baseDamage:34,baseRadius:34,
     attackInterval:2.2,skillDamageBonus:0.20,attackRepeatCooldown:8,novaTelegraph:1.1,novaRadius:185,novaDamageMul:1.2,
     beamTelegraph:0.9,beamLength:900,beamWidth:34,beamDamageMul:1.0,
@@ -360,7 +360,7 @@ const CFG={
     shieldBreakWindow:5,shieldBreakVuln:1.5,shieldRespawn:20,shieldReduction:0.8,
     drReduction:0.5,drShockReduction:0.2,drShockDuration:5,
     enrageReinforceMul:0.5,mechanicDamage:18,explosionRadius:110},
-  timeline:{boss1:300,boss2:720,boss3:1200,endlessBossSeconds:480,bossTotal:11,attacksPerBoss:6,attackPatterns:8,stageCount:3,
+  timeline:{boss1:300,boss2:720,boss3:1200,endlessBossSeconds:480,bossTotal:11,attacksPerBoss:6,attackPatterns:11,stageCount:3,
     stage2HpMul:1.35,stage2DamageMul:1.25,stage2SpeedMul:1.10,stage2SpawnMul:1.25,
     stage3HpMul:1.80,stage3DamageMul:1.55,stage3SpeedMul:1.20,stage3SpawnMul:1.55,
     endlessPerCycle:0.30},
@@ -406,7 +406,7 @@ const SPECIALS=[
   {id:'SunPillarWidth',branch:2,char:'SunMage',names:['烈焰巨柱','熔日光柱','炎狱天柱','焚天烈阳'],effect:(f,p)=>'火柱流派：火柱宽度与伤害 +'+Math.round(p)+'%'},
   {id:'SunPillarCount',branch:2,char:'SunMage',names:['多重火柱','烈日连喷','九阳齐射','万阳焚世'],effect:(f,p)=>'多重火柱流派：同时喷射火柱数量 +'+f},
   {id:'MoonEclipse',branch:3,char:'MoonMage',names:['月蚀烙印','蚀月印记','永夜蚀痕','月蚀终章'],effect:()=>'月蚀烙印：命中留下 3 秒印记（移速 -20%、造成伤害 -15%），印记目标死亡 120px 爆发 50% 月牙伤害'},
-  {id:'MoonPulse',branch:3,char:'MoonMage',names:['月华脉冲','月华涟漪','盈月脉冲','月潮奔涌'],effect:()=>'月华脉冲：随自动攻击 / 元素反应触发，不占键位'},
+  {id:'MoonPulse',branch:3,char:'MoonMage',names:['月华脉冲','月华涟漪','盈月脉冲','月潮奔涌'],effect:()=>'月华脉冲：随自动攻击触发，不占键位'},
   {id:'LudwigBladeSize',branch:-1,char:'Ludwig',names:['剑刃磨砺','阔刃锻造','巨剑成型','开天巨刃'],effect:(f,p)=>'环绕剑刃大小 +'+Math.round(p)+'%（攻击范围提升）'}
 ];
 const specialsForChar=id=>SPECIALS.filter(s=>s.char===id);
@@ -679,6 +679,19 @@ class Game{
     if(this.endlessMode)return Math.max(0,T.endlessBossSeconds-this.bossClock);
     if(this.timelineBosses>=T.stageCount||this.bossDecision)return -1;
     const th=[T.boss1,T.boss2,T.boss3];return Math.max(0,th[this.timelineBosses]-this.bossClock);}
+  // F-FE-08 / FUSE-13 / I-68：只读怪物潮预警投影，不刷怪、不扣血、不消耗主 rng
+  swarmWarningProjection(){
+    const T=CFG.timeline,E=CFG.event;
+    if(this.hasBoss()||this.endlessMode||this.timelineBosses>=T.stageCount)return null;
+    const cd=this.nextBossCountdown(),lead=finiteOr(E.swarmLead,60,'swarm.lead');
+    const warnLead=finiteOr(E.bossSwarmWarningLead,8,'swarm.warnLead');
+    if(!Number.isFinite(cd)||cd<=0||cd>lead+warnLead||lead<=0)return null;
+    const expected=finiteOr(E.swarmBase,14,'swarm.base')+
+      Math.floor(Math.max(0,finiteOr(this.bossClock,0,'swarm.clock'))/60)*finiteOr(E.swarmPerMinute,4,'swarm.perMin');
+    return {active:!!this.swarmActive,warningActive:cd>lead&&cd<=lead+warnLead,
+      countdownSec:Math.max(0,cd-lead),bossInSec:cd,expectedCount:expected,
+      remaining:Math.max(0,finiteOr(this.swarmRemaining,0,'swarm.remaining'))};
+  }
   // CE-T8 / BAL-C04 / SOL-08：I-53 全局首领出现时间历史（仅统计，绝不是读档入口）
   appendBossHistory(def){
     const rec={bossName:def.name,actualGameTime:this.activeTime,
@@ -710,6 +723,8 @@ class Game{
     this.roomPhase='Combat';this.phaseAfterLevel='Combat';this.roomTime=0;this.spawnAccum=0;
     this.enemies=[];this.projectiles=[];this.pickups=[];this.items=[];this.shrines=[];
     this.slashes=[];this.particles=[];this.texts=[];this.chains=[];
+    // F-FE-09 / FUSE-15 / I-70：连击飘字纯表现队列（3.5s 窗口、上限 24 条）
+    this.comboFloats=[];
     this.telegraphs=[];this.bossNovas=[];this.chainArcs=[];
     this.stormStrikes=[];this.stormTimer=CFG.arena.stormInterval;this.inLava=false;this.onIce=false;
     this.minigame=null;this.boss=null;this.event=null;this.eventState=null;
@@ -2270,6 +2285,8 @@ class Game{
       ctx.fillStyle=(c+r)%2===0?PAL[1]:PAL[2];ctx.fillRect(c*tile,r*tile,tile,tile);
       ctx.strokeStyle=PAL[3];ctx.lineWidth=1;ctx.strokeRect(c*tile,r*tile,tile,tile);
     }
+    // F-FE-07 / FUSE-12 / I-60：8 类地形视觉层（TerrainAndZones 段，纯表现、无结算）
+    this.drawTerrain(ctx);
     // 墙体
     const wall=R.wall;ctx.fillStyle=PAL[4];
     ctx.fillRect(0,0,R.w,wall);ctx.fillRect(0,R.h-wall,R.w,wall);
@@ -2357,6 +2374,9 @@ class Game{
     this.drawEffects(ctx);
     // I-60 层5：元素特效（半透明，仅绘于实体/特效层，不遮挡 HUD）
     this.drawElementEffects(ctx);
+    // F-FE-11 / FUSE-16 / VIS-02：两流派特效差异化；F-FE-09 / FUSE-15：连击飘字（纯表现）
+    this.drawMoonBranchEffects(ctx);
+    this.drawComboFeedback(ctx);
     ctx.restore();
     // I-60 层6：柔和亮色暗角
     const vig=ctx.createRadialGradient(vw/2,vh/2,Math.max(vw,vh)*0.35,vw/2,vh/2,Math.max(vw,vh)*0.75);
@@ -2364,6 +2384,40 @@ class Game{
     ctx.fillStyle=vig;ctx.fillRect(0,0,vw,vh);
     // I-60 层7（顶）：HUD/边缘标记（边缘标记由 onMarkers 输出至顶层 DOM）
     this.drawHud(ctx,vw,vh);
+  }
+  // F-FE-07 / FUSE-12 / Q-11 / I-60：8 类地形视觉层，固定派生自 seed 与格坐标（同种子可复现）
+  // 仅作地表装饰，位于 TerrainAndZones 段、障碍之前；不参与扣血/减速/增益结算，避免双重结算
+  drawTerrain(ctx){
+    const R=this.room,tile=R.tile,v=this._view;
+    if(!R||!tile)return;
+    const seedOffset=Math.abs(Math.floor(finiteOr(this.seed,1,'terrain.seed')))%8;
+    const c0=Math.max(1,Math.floor((v?v.vx0:0)/tile)),c1=Math.min(Math.floor(R.w/tile)-1,Math.ceil((v?v.vx1:R.w)/tile));
+    const r0=Math.max(1,Math.floor((v?v.vy0:0)/tile)),r1=Math.min(Math.floor(R.h/tile)-1,Math.ceil((v?v.vy1:R.h)/tile));
+    ctx.save();
+    ctx.lineWidth=1.4;
+    for(let r=r0;r<=r1;++r)for(let c=c0;c<=c1;++c){
+      if((c+3*r)%5!==0)continue; // 稀疏斑块，控制渲染负载
+      const x=c*tile+tile/2,y=r*tile+tile/2,kind=(c*7+r*13+seedOffset)%8;
+      if(kind===0){ctx.strokeStyle='rgba(90,175,235,.28)';
+        for(let k=0;k<2;++k){ctx.beginPath();ctx.moveTo(x-14,y-4+k*8);ctx.lineTo(x+14,y-4+k*8);ctx.stroke();}}
+      else if(kind===1){ctx.strokeStyle='rgba(60,190,155,.30)';
+        ctx.beginPath();ctx.moveTo(x-12,y-6);ctx.lineTo(x+10,y-6);
+        ctx.moveTo(x-8,y+2);ctx.lineTo(x+14,y+2);ctx.stroke();}
+      else if(kind===2){ctx.fillStyle='rgba(255,220,130,.16)';ctx.strokeStyle='rgba(215,160,55,.32)';
+        ctx.beginPath();ctx.moveTo(x,y-9);ctx.lineTo(x+5,y);ctx.lineTo(x,y+9);ctx.lineTo(x-5,y);
+        ctx.closePath();ctx.fill();ctx.stroke();}
+      else if(kind===3){ctx.fillStyle='rgba(140,110,80,.22)';
+        for(let k=0;k<3;++k){ctx.beginPath();ctx.arc(x-8+k*8,y+(k%2)*6-3,2.3,0,Math.PI*2);ctx.fill();}}
+      else if(kind===4){ctx.strokeStyle='rgba(140,205,245,.32)';
+        ctx.beginPath();ctx.moveTo(x-10,y-6);ctx.lineTo(x+2,y+6);ctx.lineTo(x+11,y-4);ctx.stroke();}
+      else if(kind===5){ctx.strokeStyle='rgba(70,180,100,.32)';
+        ctx.beginPath();ctx.arc(x-5,y+2,4,0,Math.PI*2);ctx.arc(x+6,y-3,2.6,0,Math.PI*2);ctx.stroke();}
+      else if(kind===6){ctx.strokeStyle='rgba(225,100,55,.32)';
+        ctx.beginPath();ctx.moveTo(x-12,y-3);ctx.lineTo(x-3,y+4);ctx.lineTo(x+4,y-4);ctx.lineTo(x+12,y+3);ctx.stroke();}
+      else if(kind===7){ctx.strokeStyle='rgba(155,93,229,.34)';
+        ctx.beginPath();ctx.moveTo(x-10,y+4);ctx.lineTo(x-2,y-6);ctx.lineTo(x+3,y+2);ctx.lineTo(x+11,y-5);ctx.stroke();}
+    }
+    ctx.restore();
   }
   drawHazards(ctx){
     const t=this.elapsed,v=this._view;
@@ -2794,6 +2848,7 @@ class Game{
       ctx.beginPath();ctx.moveTo(e.x-9,e.y-r-2);ctx.lineTo(e.x-6,e.y-r-11);ctx.lineTo(e.x,e.y-r-6);
       ctx.lineTo(e.x+6,e.y-r-11);ctx.lineTo(e.x+9,e.y-r-2);ctx.closePath();
       ctx.fillStyle='#ffd75f';ctx.strokeStyle='#8c5f23';ctx.lineWidth=1.5;ctx.fill();ctx.stroke();
+      this.drawAffixBadges(ctx,e.x,e.y,r,e.affix||0);
     }
     if(e.hp<e.maxHp||e.elite){
       const bw=r*2+6;
@@ -2801,6 +2856,27 @@ class Game{
       ctx.fillStyle='#ff6e82';ctx.fillRect(e.x-bw/2,e.y-r-18,bw*Math.max(0,e.hp/e.maxHp),4);
     }
     if(e.eventTarget){ctx.strokeStyle='#ffd166';ctx.lineWidth=3;ctx.beginPath();ctx.arc(e.x,e.y,r+8,0,Math.PI*2);ctx.stroke();}
+  }
+  // F-FE-10 / FUSE-14 / Q-13：精英四词缀视觉角标（0 迅捷 / 1 硬壳 / 2 分裂 / 3 光环）
+  // 仅表现层标识，不参与 ≤250、≥420px 或分离限幅判定，与桌面端一致
+  drawAffixBadges(ctx,x,y,r,affix){
+    ctx.save();
+    if(affix===0){
+      ctx.strokeStyle='rgba(80,220,235,.82)';ctx.lineWidth=2;ctx.lineCap='round';
+      for(let k=0;k<2;++k){const bx=x+r*.45+k*6;
+        ctx.beginPath();ctx.moveTo(bx-3,y-r-8);ctx.lineTo(bx+2,y-r-4);ctx.lineTo(bx-3,y-r);ctx.stroke();}
+    }else if(affix===1){
+      ctx.strokeStyle='rgba(150,205,255,.86)';ctx.lineWidth=2.2;
+      ctx.beginPath();ctx.arc(x,y,r+5,Math.PI*1.11,Math.PI*1.89);ctx.stroke();
+    }else if(affix===2){
+      ctx.strokeStyle='rgba(192,132,252,.86)';ctx.fillStyle='rgba(192,132,252,.47)';ctx.lineWidth=1.2;
+      for(const dx of [-7,7]){ctx.beginPath();ctx.moveTo(x+dx,y-r-10);ctx.lineTo(x+dx+4,y-r-7);
+        ctx.lineTo(x+dx,y-r-4);ctx.lineTo(x+dx-4,y-r-7);ctx.closePath();ctx.fill();ctx.stroke();}
+    }else if(affix===3){
+      ctx.strokeStyle='rgba(255,209,102,.27)';ctx.lineWidth=1.4;ctx.setLineDash([6,6]);
+      ctx.beginPath();ctx.arc(x,y,180,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+    }
+    ctx.restore();
   }
   drawEnemyProcedural(ctx,e){
     const r=e.radius,OUT='#201828',t=this.elapsed,phase=t*3+e.id*.7;
@@ -3046,6 +3122,7 @@ class Game{
       ctx.beginPath();ctx.moveTo(-9,-r-2);ctx.lineTo(-6,-r-11);ctx.lineTo(0,-r-6);
       ctx.lineTo(6,-r-11);ctx.lineTo(9,-r-2);ctx.closePath();
       ctx.fillStyle='#ffd75f';ctx.strokeStyle='#8c5f23';ctx.lineWidth=1.5;ctx.fill();ctx.stroke();
+      this.drawAffixBadges(ctx,0,0,r,e.affix||0);
     }
     ctx.restore();
     if(e.hp<e.maxHp||e.elite){
@@ -3586,6 +3663,86 @@ class Game{
       ctx.restore();
     }
   }
+  // F-FE-11 / FUSE-16 / VIS-02 / I-72：月蚀烙印 / 月华脉冲两流派特效差异化
+  // 纯表现层，随自动攻击状态呈现；无 Q 键位、无按钮、无冷却条，D-01 色值不变
+  drawMoonBranchEffects(ctx){
+    const p=this.p,t=this.elapsed;
+    if(!Number.isFinite(t))return;
+    const eclipse=!!p.moonEclipseUnlocked||p.specialCards.includes('MoonEclipse');
+    const pulse=(finiteOr(p.moonEchoStacks,0,'moon.stacks')>0)||p.specialCards.includes('MoonPulse');
+    if(!eclipse&&!pulse)return;
+    ctx.save();
+    if(eclipse){
+      // 月蚀烙印：玩家暗紫月牙光环 + 印记目标 3s 蚀痕与 120px 待爆发环
+      const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,46);
+      g.addColorStop(0,'rgba(120,78,200,.24)');g.addColorStop(1,'rgba(120,78,200,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,46,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle='rgba(175,130,255,.67)';ctx.lineWidth=2.2;
+      ctx.beginPath();ctx.arc(p.x,p.y,30,.2,4.6);ctx.stroke();
+      for(const e of this.enemies){
+        if(e.hp<=0||!(e.eclipseTimer>0))continue;
+        const ratio=clamp(e.eclipseTimer/CFG.moon.eclipseDuration,0,1);
+        ctx.strokeStyle=hexA('#a56ef5',.6*ratio);ctx.lineWidth=2;
+        ctx.beginPath();ctx.arc(e.x,e.y,(e.radius||16)+7,0,Math.PI*2);ctx.stroke();
+        ctx.strokeStyle=hexA('#cdaaff',.22*ratio);ctx.lineWidth=1.2;ctx.setLineDash([5,5]);
+        ctx.beginPath();ctx.arc(e.x,e.y,CFG.moon.eclipseBurstRadius,0,Math.PI*2);ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+    if(pulse){
+      // 月华脉冲：1~5 层月晕 + 190px 自动脉冲波（12s 内置节奏，不画冷却条）
+      const stacks=Math.floor(clamp(finiteOr(p.moonEchoStacks,0,'moon.stacks'),0,CFG.moon.echoMaxStacks));
+      for(let k=1;k<=stacks;++k){
+        const rr=24+k*6+Math.sin(t*2.4+k)*1.5;
+        ctx.strokeStyle=hexA('#cde8ff',.43+k*.06);ctx.lineWidth=1.6;
+        ctx.beginPath();ctx.arc(p.x,p.y,rr,0,Math.PI*2);ctx.stroke();
+      }
+      const phase=(t%12)/12,radius=190*(.25+.75*phase),alpha=Math.max(0,.51*(1-phase));
+      if(alpha>0){
+        // Q-07 角色专属变体：星轨坠落 / 旋风裂地 / 日冕爆发 / 月潮结界
+        const variant={Reginald:'#7fa8ff',Ludwig:'#96e6ff',SunMage:'#ffbe55',MoonMage:'#cde8ff'}[p.character]||'#cde8ff';
+        ctx.strokeStyle=hexA(variant,alpha);ctx.lineWidth=2.4;
+        ctx.beginPath();ctx.arc(p.x,p.y,radius,0,Math.PI*2);ctx.stroke();
+        if(p.character==='Reginald'){
+          ctx.fillStyle=hexA(variant,alpha);
+          for(let k=0;k<4;++k){const a=t*1.4+k*Math.PI/2;
+            ctx.beginPath();ctx.arc(p.x+Math.cos(a)*radius,p.y+Math.sin(a)*radius,3,0,Math.PI*2);ctx.fill();}
+        }else if(p.character==='Ludwig'){
+          ctx.strokeStyle=hexA(variant,alpha);ctx.lineWidth=1.6;
+          ctx.beginPath();ctx.arc(p.x,p.y,radius*.7,t,t+3.5);ctx.stroke();
+        }else if(p.character==='SunMage'){
+          ctx.strokeStyle=hexA(variant,alpha);ctx.lineWidth=1.6;
+          for(let k=0;k<8;++k){const a=k*Math.PI/4;
+            ctx.beginPath();ctx.moveTo(p.x+Math.cos(a)*radius*.85,p.y+Math.sin(a)*radius*.85);
+            ctx.lineTo(p.x+Math.cos(a)*radius*1.05,p.y+Math.sin(a)*radius*1.05);ctx.stroke();}
+        }
+      }
+    }
+    ctx.restore();
+  }
+  // F-FE-09 / FUSE-15 / I-70：纯表现连击飘字（3.5s 窗口、最多 24 条、有限值守卫）
+  drawComboFeedback(ctx){
+    if(!this.comboFloats||!this.comboFloats.length||!Number.isFinite(this.elapsed))return;
+    ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+    const now=this.elapsed;
+    for(let i=this.comboFloats.length-1;i>=0;--i){
+      const f=this.comboFloats[i],age=now-f.createdAt;
+      if(!Number.isFinite(age)||age>3.5){this.comboFloats.splice(i,1);continue;}
+      if(age<0)continue;
+      const a=clamp(1-age/3.5,0,1);
+      ctx.font='bold 12px sans-serif';ctx.lineWidth=3;ctx.strokeStyle=hexA('#ffffff',a);
+      const y=f.y-age*14;ctx.strokeText(f.text,f.x+1,y+1);
+      ctx.fillStyle=hexA(f.color||'#ffd166',.9*a);ctx.fillText(f.text,f.x,y);
+    }
+    ctx.restore();
+  }
+  // F-FE-09 / FUSE-15 / I-70：连击飘字入口，供核心 I-70 ComboDTO 落地后接入
+  pushComboFeedback(text,x,y,color){
+    if(typeof text!=='string'||!text||!Number.isFinite(x)||!Number.isFinite(y))return;
+    if(!this.comboFloats)this.comboFloats=[];
+    if(this.comboFloats.length>=24)this.comboFloats.shift();
+    this.comboFloats.push({text,x,y,color:color||'#ffd166',createdAt:Number.isFinite(this.elapsed)?this.elapsed:0});
+  }
   // FE-P0-4 / I-56：HUD 显示前统一有限性校验，异常回退安全默认
   hudNumerics(){
     const p=this.p;
@@ -3649,7 +3806,7 @@ class Game{
         ctx.fillStyle=zoneColor;ctx.font='bold 9px sans-serif';ctx.fillText(hint,bx+6,y+9);
         y+=22;
       }
-      const title=this.taskTitle(),prog=this.taskProgress();
+      const title=this.taskTitle(),prog=this.taskProgress(),sw=this.swarmWarningProjection();
       if(title||prog){
         const col=title?'#d97706':'#e11d48';
         ctx.fillStyle='rgba(255,253,255,.82)';ctx.strokeStyle=col;ctx.lineWidth=1;
@@ -3658,6 +3815,17 @@ class Game{
         ctx.fillText(title?'✦ '+(this.event?this.event.title:'当前任务'):'✦ 任务结算',bx+8,y+13);
         ctx.fillStyle='#382a52';ctx.font='9px sans-serif';ctx.fillText(prog.slice(0,30),bx+8,y+27);
         bar(ctx,bx+8,y+33,200,5,0.5,title?'#fb923c':'#22c55e',title?'#facc15':'#4ade80');
+        y+=46;
+      }
+      // F-FE-08 / FP-DEF-11 / FUSE-13 / Q-12：移动端 8s 怪物潮预警条，置于任务卡下方、首领血条上方
+      if(sw&&(sw.active||sw.warningActive)){
+        const warn=sw.active?('⚠ 怪物潮剩余 '+sw.remaining+' 只'):
+          ('⚠ 怪物潮预警 '+Math.ceil(sw.countdownSec)+'s · 预计 '+sw.expectedCount+' 只');
+        ctx.fillStyle='rgba(255,248,255,.92)';ctx.strokeStyle='#c084fc';ctx.lineWidth=1.2;
+        roundRect(ctx,bx,y,216,20,6);ctx.fill();ctx.stroke();
+        ctx.fillStyle='#7c3aed';ctx.textAlign='left';ctx.font='bold 9px sans-serif';
+        ctx.fillText(warn,bx+8,y+13);
+        y+=24;
       }
       if(this.hasBoss()){
         const b=this.boss,bbw=Math.min(320,Math.max(160,vw-430)),bbx=Math.max(218,(vw-bbw)/2),bby=8;
@@ -3746,7 +3914,7 @@ class Game{
       ctx.fillText(fusionInfo,bx+8,sy+103);
     }
     // 任务卡：桌面右上角，移动端紧凑置于状态栏下方
-    const title=this.taskTitle(),prog=this.taskProgress();
+    const title=this.taskTitle(),prog=this.taskProgress(),sw=this.swarmWarningProjection();
     let taskBottom=badgeY+4;
     if(title||prog){
       const w=mobile?Math.min(312,vw-28):312,h=96,
@@ -3771,6 +3939,17 @@ class Game{
       ctx.fillStyle='#6c6088';ctx.font='10px sans-serif';
       ctx.fillText(title?'奖励：额外卡牌':'奖励已结算',x+12,barY+20);
       taskBottom=y+h+8;
+    }
+    // F-FE-08 / FP-DEF-11 / FUSE-13 / Q-12：桌面 8s 怪物潮预警条（只读投影，不刷怪、不扣血、不遮挡 HUD）
+    if(sw&&(sw.active||sw.warningActive)){
+      const wy=taskBottom,ww=312,wx=mobile?14:vw-ww-14;
+      const warn=sw.active?('⚠ 首领前怪物潮 · 剩余 '+sw.remaining+' 只'):
+        ('⚠ 怪物潮预警 '+Math.ceil(sw.countdownSec)+'s · 预计 '+sw.expectedCount+' 只');
+      ctx.fillStyle='rgba(255,248,255,.94)';ctx.strokeStyle='#c084fc';ctx.lineWidth=1.5;
+      roundRect(ctx,wx,wy,ww,24,8);ctx.fill();ctx.stroke();
+      ctx.textAlign='left';ctx.fillStyle='#7c3aed';ctx.font='bold 11px sans-serif';
+      ctx.fillText(warn,wx+12,wy+16);
+      taskBottom=wy+28;
     }
     // 首领血条：桌面顶部居中，移动端置于任务卡下方
     if(this.hasBoss()){
@@ -4016,17 +4195,19 @@ function renderMarkers(markers){
     const hw=(safe.r-safe.l)/2,hh=(safe.b-safe.t)/2;
     const tx=Math.abs(ca)>1e-4?hw/Math.abs(ca):1e9,ty=Math.abs(sa)>1e-4?hh/Math.abs(sa):1e9;
     const k=Math.min(tx,ty),x=cx+ca*k,y=cy+sa*k;
+    // F-FE-08 / I-68：预留怪物潮预警标记（'Swarm'），核心输出后自动生效
+    const mc=m.targetType==='Boss'?'#f43f5e':(m.targetType==='Swarm'?'#c084fc':'#d97706');
     const d=document.createElement('div');
     d.style.cssText='position:absolute;left:'+x+'px;top:'+y+'px;transform:translate(-50%,-50%) rotate('+
       (m.directionAngle*180/Math.PI)+'deg);font-size:18px;font-weight:700;opacity:.82;'+
-      'color:'+(m.targetType==='Boss'?'#f43f5e':'#d97706')+';text-shadow:0 1px 3px #fff;pointer-events:none';
+      'color:'+mc+';text-shadow:0 1px 3px #fff;pointer-events:none';
     d.textContent='➤';
     layer.appendChild(d);
     const label=document.createElement('div');
     label.style.cssText='position:absolute;left:'+x+'px;top:'+(y-22)+'px;transform:translate(-50%,-50%);'+
       'font-size:10px;font-weight:700;white-space:nowrap;opacity:.85;pointer-events:none;'+
-      'color:'+(m.targetType==='Boss'?'#f43f5e':'#d97706');
-    label.textContent=(m.targetType==='Boss'?'首领':'任务')+' '+Math.round(m.distance/40)+'m';
+      'color:'+mc;
+    label.textContent=(m.targetType==='Boss'?'首领':(m.targetType==='Swarm'?'怪物潮':'任务'))+' '+Math.round(m.distance/40)+'m';
     layer.appendChild(label);
   }
 }
